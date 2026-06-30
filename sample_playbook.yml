@@ -1,0 +1,20 @@
+---
+- hosts: localhost
+  gather_facts: false
+
+  tasks:
+    - name: Step 1 - Initialize
+      debug:
+        msg: "Starting long operation..."
+
+    - name: Step 2 - Wait 1 minute
+      pause:
+        seconds: 60
+        prompt: "Waiting for 60 seconds..."
+
+    - name: Step 3 - Process data
+      shell: sleep 60 && echo "Processing complete"
+
+    - name: Step 4 - Finalize
+      debug:
+        msg: "Operation complete!"
